@@ -1,0 +1,19 @@
+title: LarpPedia
+description: Свободная энциклопедия тикток-форсов
+baseurl: "larppedia" # Оставь пустым, если домен username.github.io, или напиши "/имя-репозитория"
+
+collections:
+  forces:
+    output: true
+    permalink: /force/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "forces"
+    values:
+      layout: "article"
+  - scope:
+      path: ""
+    values:
+      layout: "article"

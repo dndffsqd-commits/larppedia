@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }} — {{ site.title }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+
+    <aside class="mw-sidebar">
+        <a href="{{ '/' | relative_url }}" class="mw-logo">
+            <div class="mw-logo-globe">LP</div>
+            <div class="mw-logo-title">{{ site.title }}</div>
+            <div class="mw-logo-sub">Энциклопедия форсов</div>
+        </a>
+
+        <nav class="portal">
+            <h3>Навигация</h3>
+            <ul>
+                <li><a href="{{ '/' | relative_url }}">Заглавная страница</a></li>
+                <li><a href="{{ '/#all-forces' | relative_url }}">Все форсы (А—Я)</a></li>
+                <li><a href="#" id="random-article">Случайная статья</a></li>
+            </ul>
+        </nav>
+
+        <nav class="portal">
+            <h3>Категории</h3>
+            <ul>
+                <li><a href="{{ '/#cat-local' | relative_url }}">Локальные комьюнити</a></li>
+                <li><a href="{{ '/#cat-music' | relative_url }}">Музыка и звуки</a></li>
+                <li><a href="{{ '/#cat-postirony' | relative_url }}">Постирония и щитпост</a></li>
+                <li><a href="{{ '/#cat-arg' | relative_url }}">ARG и мистика</a></li>
+            </ul>
+        </nav>
+
+        <nav class="portal">
+            <h3>Участие</h3>
+            <ul>
+                <li><a href="https://github.com" target="_blank">Предложить форс</a></li>
+                <li><a href="{{ '/#rules' | relative_url }}">Правила оформления</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="mw-main-wrapper">
+        <header class="mw-header">
+            <div class="mw-user-links">
+                <span>Вы не представились системе</span>
+                <a href="#">Обсуждение</a>
+                <a href="#">Вклад</a>
+            </div>
+
+            <div class="mw-tabs-bar">
+                <ul class="vector-tabs">
+                    <li class="selected"><a href="{{ page.url | relative_url }}">Статья</a></li>
+                    <li><a href="#" class="new">Обсуждение</a></li>
+                </ul>
+
+                <div style="display: flex; align-items: flex-end; gap: 12px;">
+                    <ul class="vector-tabs">
+                        <li class="selected"><a href="{{ page.url | relative_url }}">Читать</a></li>
+                        <li><a href="https://github.com" target="_blank">Править код</a></li>
+                    </ul>
+
+                    <div class="mw-search">
+                        <input type="text" id="searchInput" placeholder="Искать в LarpPedia...">
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="mw-body">
+            <h1 class="firstHeading">{{ page.title }}</h1>
+            <div class="siteSub">Материал из {{ site.title }} — свободной энциклопедии тикток-культуры</div>
+
+            {% if page.stub %}
+            <div class="ambox">
+                <div class="ambox-icon">!</div>
+                <div>
+                    <b>Эта статья находится в стадии активного наполнения.</b><br>
+                    Форс продолжает развиваться в реальном времени, информация может уточняться.
+                </div>
+            </div>
+            {% endif %}
+
+            {% if page.infobox %}
+            <aside class="infobox">
+                <div class="infobox-title">{{ page.title }}</div>
+                {% if page.image %}
+                <div class="infobox-image">
+                    <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+                    {% if page.image_caption %}
+                    <div class="infobox-caption">{{ page.image_caption }}</div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                <table>
+                    {% if page.status %}
+                    <tr>
+                        <th>Статус</th>
+                        <td><span class="status-dot">●</span> {{ page.status }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if page.type %}
+                    <tr>
+                        <th>Тип</th>
+                        <td>{{ page.type }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if page.date_emerged %}
+                    <tr>
+                        <th>Появление</th>
+                        <td>{{ page.date_emerged }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if page.platform %}
+                    <tr>
+                        <th>Площадка</th>
+                        <td>{{ page.platform }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if page.sound %}
+                    <tr>
+                        <th>Ориг. звук</th>
+                        <td><i>{{ page.sound }}</i></td>
+                    </tr>
+                    {% endif %}
+                    {% if page.audio %}
+                    <tr>
+                        <th>Сэмпл</th>
+                        <td><audio controls src="{{ page.audio | relative_url }}" style="width: 100%; height: 28px;"></audio></td>
+                    </tr>
+                    {% endif %}
+                    {% if page.hashtags %}
+                    <tr>
+                        <th>Хештеги</th>
+                        <td><code>{{ page.hashtags }}</code></td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </aside>
+            {% endif %}
+
+            {% unless page.no_toc %}
+            <div class="toc" id="toc">
+                <div class="toc-title">Содержание <span class="toc-toggle" onclick="toggleToc()">[скрыть]</span></div>
+                <ul id="toc-list"></ul>
+            </div>
+            {% endunless %}
+
+            <div class="mw-parser-output">
+                {{ content }}
+            </div>
+
+            {% if page.categories %}
+            <div class="catlinks">
+                <a href="#">Категории</a>:
+                <ul>
+                    {% for cat in page.categories %}
+                    <li><a href="#">{{ cat }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer class="mw-footer">
+            <div>Контент {{ site.title }} доступен для свободного ознакомления. Работает на базе GitHub Pages.</div>
+        </footer>
+    </div>
+
+    <script>
+        window.SITE_ARTICLES = [
+            {% for force in site.forces %}
+            { title: {{ force.title | jsonify }}, url: {{ force.url | relative_url | jsonify }} },
+            {% endfor %}
+            { title: "Заглавная страница", url: {{ '/' | relative_url | jsonify }} }
+        ];
+    </script>
+    <script src="{{ '/assets/js/app.js' | relative_url }}"></script>
+</body>
+</html>
